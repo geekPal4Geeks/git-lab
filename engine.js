@@ -25,6 +25,7 @@ function statusText(r,compact){
  if(compact)return lines.join('\n')
  let out=['On branch '+r.branch],staged=[],modified=[],unknown=[],conflicts=[]
  const label={A:'new file:',M:'modified:',D:'deleted:'}
+ if(r.initial)out.push("","No commits yet")
  if(r.up[r.branch]&&r.remote[r.up[r.branch]]===current(r).id)out.push("Your branch is up to date with 'origin/"+r.up[r.branch]+"'.")
  if(r.up[r.branch]&&r.remote[r.up[r.branch]]!==current(r).id)out.push("Your branch is "+(historyOf(r).some(c=>c.id===r.remote[r.up[r.branch]])?'ahead of':'behind')+" 'origin/"+r.up[r.branch]+"' by 1 commit.")
  if(r.merge)out.push(r.conflicts.length?'You have unmerged paths.\n  (fix conflicts and run "git commit")':'All conflicts fixed but you are still merging.\n  (use "git commit" to conclude merge)')

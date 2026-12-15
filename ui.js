@@ -1,16 +1,19 @@
 let activeLesson=-1
 let state={},persistent=true
 try{
- if(localStorage.gitBeginner11)state=JSON.parse(localStorage.gitBeginner11)
+ if(localStorage.gitBeginner13)state=JSON.parse(localStorage.gitBeginner13)
  else{
- const old=JSON.parse(localStorage.gitBeginner8||'{}')
+ const old=JSON.parse(localStorage.gitBeginner11||'{}')
  state={en:old.en,dark:old.dark,draft:old.draft}
- scenarios.forEach((j,i)=>{if(![4,6,10,13,14,16,17,18].includes(i)&&old[j])state[i]=old[j]})
+ for(const i of [8,10,11,12,13,15,16,17,18,19,20,21,22]){
+ const j=({8:7,10:9,13:3})[i]??i
+ if(old[j])state[i]=old[j]
+ }
  }
 }catch{persistent=false}
 let spanish=!state.en
 const $=s=>document.querySelector(s),t=s=>s.split('|')[spanish?0:1]||s.split('|')[0],esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-function save(){try{localStorage.gitBeginner11=JSON.stringify(state)}catch{persistent=false}}
+function save(){try{localStorage.gitBeginner13=JSON.stringify(state)}catch{persistent=false}}
 function draw(){
  save();document.body.classList.toggle('dark',!!state.dark);document.documentElement.lang=spanish?'es':'en'
  header()
@@ -25,7 +28,7 @@ function draw(){
   else home(el,url,count,done,n,warning)
   return
  }
- const list=state[i]??=[],k=list.length,s=u.steps[k],{r,log}=replay(i,list),cmd=s?.[0],guided=i<5||[7,9,11,12].includes(i)||i>=15,terminal=s&&cmd!=='?'&&cmd!=='edit',level=i>=15?'Avanzado · Opcional|Advanced · Optional':guided?'Aprendo|Learn':i>=13?'Demuestro|Apply':'Practico|Practice'
+ const list=state[i]??=[],k=list.length,s=u.steps[k],{r,log}=replay(i,list),cmd=s?.[0],guided=i<7||i>=15,terminal=s&&cmd!=='?'&&cmd!=='edit',level=i>=15?'Avanzado · Opcional|Advanced · Optional':guided?'Aprendo|Learn':i>=13?'Demuestro|Apply':'Practico|Practice'
  const prev=k?'<button id="back">← '+t('Paso anterior|Previous step')+'</button>':i?'<a class="action" href="'+url(i-1)+'">← '+t('Unidad anterior|Previous unit')+'</a>':''
  const button=(id,label)=>'<button id="'+id+'">'+t(label)+'</button>'
  const target='<div class="hint"><b>'+t('Resultado esperado|Expected result')+'</b><pre>'+goal+'</pre></div>'
@@ -74,6 +77,7 @@ function draw(){
  e.preventDefault()
  let c=$('input').value.trim().replace(/^\$\s*/,'').replace(/\s+/g,' ')
  const isCommit=cmd.startsWith('git commit')
+ if(c==='git log'&&cmd==='git log --oneline')c=cmd
  if(c!==cmd&&!(isCommit&&/^git commit -m ("[^"\n]+"|'[^'\n]+')$/.test(c)&&c.slice(15,-1).trim()&&!c.includes('&&'))){
  if(['git status','git log --oneline','git diff','git diff --cached','git branch'].includes(c)){
  const out=$('#out');out.textContent+='\n$ '+c+'\n'+run(r,c).out;out.scrollTop=out.scrollHeight;$('input').value='';error('Consulta realizada. Sigue con el objetivo del paso.|Query complete. Continue with the step.');return}
