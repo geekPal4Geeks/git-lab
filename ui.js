@@ -1,8 +1,15 @@
 let state={},persistent=true
-try{state=JSON.parse(localStorage.gitBeginner8||'{}')}catch{persistent=false}
+try{
+ if(localStorage.gitBeginner11)state=JSON.parse(localStorage.gitBeginner11)
+ else{
+ const old=JSON.parse(localStorage.gitBeginner8||'{}')
+ state={en:old.en,dark:old.dark,draft:old.draft}
+ scenarios.forEach((j,i)=>{if(![4,6,10,13,14,16,17,18].includes(i)&&old[j])state[i]=old[j]})
+ }
+}catch{persistent=false}
 let spanish=!state.en
 const $=s=>document.querySelector(s),t=s=>s.split('|')[spanish?0:1]||s.split('|')[0],esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-function save(){try{localStorage.gitBeginner8=JSON.stringify(state)}catch{persistent=false}}
+function save(){try{localStorage.gitBeginner11=JSON.stringify(state)}catch{persistent=false}}
 function draw(){
  save();document.body.classList.toggle('dark',!!state.dark);document.documentElement.lang=spanish?'es':'en'
  header()
@@ -16,12 +23,12 @@ function draw(){
   else home(el,url,count,done,n,warning)
   return
  }
- const list=state[i]??=[],k=list.length,s=u.steps[k],{r,log}=replay(i,list),cmd=s?.[0],guided=i<5||i===12||i>=15,terminal=s&&cmd!=='?'&&cmd!=='edit',level=guided?'Aprendo|Learn':i>=13?'Demuestro|Apply':'Practico|Practice'
+ const list=state[i]??=[],k=list.length,s=u.steps[k],{r,log}=replay(i,list),cmd=s?.[0],guided=i<5||[7,9,11,12].includes(i)||i>=15,terminal=s&&cmd!=='?'&&cmd!=='edit',level=i>=15?'Avanzado · Opcional|Advanced · Optional':guided?'Aprendo|Learn':i>=13?'Demuestro|Apply':'Practico|Practice'
  const prev=k?'<button id="back">← '+t('Paso anterior|Previous step')+'</button>':i?'<a class="action" href="'+url(i-1)+'">← '+t('Unidad anterior|Previous unit')+'</a>':''
  const button=(id,label)=>'<button id="'+id+'">'+t(label)+'</button>'
  const target='<div class="hint"><b>'+t('Resultado esperado|Expected result')+'</b><pre>'+goal+'</pre></div>'
  let task=''
- if(!s)task='<h2 class="good">✓ '+t('Unidad superada|Unit complete')+'</h2><p>'+t(u.steps.at(-1)[2])+'</p><a class="action primary" href="'+(i===14||i===16?'#':url(i+1))+'">'+(i===14||i===16?t('Ver mi progreso|View progress'):t('Siguiente unidad|Next unit'))+' →</a>'
+ if(!s)task='<h2 class="good">✓ '+t('Unidad superada|Unit complete')+'</h2><p>'+t(u.steps.at(-1)[2])+'</p><a class="action primary" href="'+(i===14||i===units.length-1?'#':url(i+1))+'">'+(i===14||i===units.length-1?t('Ver mi progreso|View progress'):t('Siguiente unidad|Next unit'))+' →</a>'
  else{
  task='<h2>'+t(s[1])+'</h2>'
  if(cmd==='?')task+=s[3].map((x,j)=>'<button class="option" data-j="'+j+'">'+t(x)+'</button>').join('')
@@ -32,8 +39,8 @@ function draw(){
  if(k&&s)task='<p class="good">✓ '+t('Paso completado|Step complete')+' · '+k+'</p><p class="muted">'+t(u.steps[k-1][2])+'</p>'+task
  let right=''
  if(i===12&&k<2)right='<article><div class="cols"><div class="hint"><b>'+t('Tu versión · main|Your version · main')+'</b><br>Status: open for orders</div><div class="hint"><b>'+t('Otra rama · tasting|Other branch · tasting')+'</b><br>Status: ready for tasting</div></div>'+(k===0?'<pre>'+esc(r.work['banner.txt'])+'</pre>':'<p>'+t('Hemos combinado las dos versiones. Puedes editar el texto y comprobarlo antes de seguir.|Both versions are combined. Edit and check the text before moving on.')+'</p><textarea aria-label="banner.txt" spellcheck="false">'+esc(state.draft??goal)+'</textarea><div id="checks"></div><div class="controls"><button id="store" class="primary">'+t('Guardar archivo|Save file')+'</button>'+button('combine','Volver a combinar|Combine again')+'</div>')+'</article>'
- else if(terminal||log.length)right='<div class="terminal"><div class="foot"><b>›_ Terminal · Café App</b><span class="branch">⑂ '+r.branch+'</span></div><pre id="out">'+esc(log.join('\n\n')||t('Escribe un comando para empezar.|Enter a command to begin.'))+'</pre>'+(terminal?'<form><span>$</span><input aria-label="Git" autocomplete="off" spellcheck="false" placeholder="git …"><button class="primary">'+t('Ejecutar|Run')+'</button></form>':'')+'</div><details class="box" '+(i===12?'open':'')+'><summary>'+t('Repositorio|Repository')+' · '+r.branch+'</summary>'+repoPaths(r).map(f=>'<b>'+f+'</b><pre>'+esc(r.work[f])+'</pre>').join('')+'</details>'
- else right='<article><b>'+t('Guía rápida|Quick guide')+'</b><p>'+t('Archivo editado → git add → cambio preparado → git commit → versión local → git push → remoto.|Edited file → git add → staged change → git commit → local version → git push → remote.')+'</p></article>'
+ else if(terminal||log.length)right='<div class="terminal"><div class="foot"><b>›_ Terminal · Café App</b><span class="branch">⑂ '+(r.emptyFolder?t('Carpeta vacía|Empty folder'):r.branch)+'</span></div><pre id="out">'+esc(log.join('\n\n')||t('Escribe un comando para empezar.|Enter a command to begin.'))+'</pre>'+(terminal?'<form><span>$</span><input aria-label="Git" autocomplete="off" spellcheck="false" placeholder="git …"><button class="primary">'+t('Ejecutar|Run')+'</button></form>':'')+'</div><details class="box" '+(i===12?'open':'')+'><summary>'+t('Repositorio|Repository')+' · '+(r.emptyFolder?t('Carpeta vacía|Empty folder'):r.branch)+'</summary>'+(r.emptyFolder||r.unborn?[]:repoPaths(r)).map(f=>'<b>'+f+'</b><pre>'+esc(r.work[f])+'</pre>').join('')+'</details>'
+ else right='<article><b>'+t('Guía rápida|Quick guide')+'</b><p>'+t('Archivo editado → git add → cambio preparado → git commit → versión local.|Edited file → git add → staged change → git commit → local version.')+'</p></article>'
  el.innerHTML=warning+'<div class="foot"><a class="tag" href="#">← Git Lab · '+t('Temario|Course')+'</a><span class="unitbadge">'+t(level)+' · '+Math.min(k+1,u.steps.length)+' / '+u.steps.length+'</span></div><h1>'+u.id+' · '+t(u.name)+'</h1><p>'+t(u.goal)+'</p><div class="grid"><section><article>'+task+'<div role="alert" id="error"></div></article><div class="foot">'+prev+(k?button('reset','Reiniciar unidad|Restart unit'):'')+'</div></section><section>'+right+'</section></div>'
  const error=m=>{$('#error').textContent=t(m)}
  const advance=c=>{list.push(c);draw()}
