@@ -1,0 +1,14 @@
+<svg viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="top" x2="95%" y2="65%"><stop stop-color="#57dfff"/><stop offset=".45" stop-color="#078bff"/><stop offset="1" stop-color="#1944ed"/></linearGradient>
+<linearGradient id="side"><stop stop-color="#006bff"/><stop offset=".47" stop-color="#003dd1"/><stop offset=".51" stop-color="#1287ff"/><stop offset="1" stop-color="#032fa7"/></linearGradient>
+<pattern id="grid" width="80" height="44" patternUnits="userSpaceOnUse"><path d="M0 0L80 44M80 0L0 44" stroke="#3388d9" stroke-opacity=".23"/></pattern>
+<g id="layer" stroke="#44c8ff" stroke-width="1.4"><path fill="url(#side)" d="M124 108v22q0 7 11 13l100 55q15 8 30 0l100-55q11-6 11-13v-22Z"/><path fill="url(#top)" d="M135 98l100-55q15-8 30 0l100 55q22 11 0 23l-100 55q-15 8-30 0l-100-55q-22-12 0-23Z"/></g>
+<g id="node"><circle r="8" fill="#072450" stroke="#39cfff" stroke-width="3"/><circle r="3" fill="white"/></g>
+</defs>
+<path fill="url(#grid)" d="M0 0h500v320H0z"/>
+<g fill="none" stroke="#21acff" stroke-width="2.4"><path d="M0 206l82-45 95 52M33 95l79 44 59-33M310 231l93-51 97 53M303 96l97-54 100 55M202 232l-93 51"/><path d="M332 137l81-45 74 40M382 192l80 44" stroke-dasharray="5 6"/></g>
+<use href="#node" x="82" y="161"/><use href="#node" x="403" y="180"/><use href="#node" x="400" y="42"/><use href="#node" x="135" y="269"/>
+<use href="#layer" y="75" opacity=".6"/><use href="#layer" y="38" opacity=".85"/><use href="#layer"/>
+<g transform="translate(250 110) scale(1 .56) rotate(45)" fill="white"><rect x="-68" y="-68" width="136" height="136" rx="13"/><path d="M-33-68v36h64M-33-32L30 31" fill="none" stroke="#087aff" stroke-width="11"/><g fill="#087aff"><circle cx="-33" cy="-32" r="13"/><circle cx="31" cy="-32" r="13"/><circle cx="30" cy="31" r="13"/></g></g>
+<g font-family="monospace" font-size="16" fill="#e1faff" stroke="#268de5"><rect x="18" y="55" width="112" height="37" rx="9" fill="#072855"/><rect x="346" y="230" width="123" height="37" rx="9" fill="#072855"/><text x="33" y="79" stroke="none"><tspan fill="#55e4ff">$</tspan> git add</text><text x="358" y="254" stroke="none"><tspan fill="#55e4ff">$</tspan> git push</text></g></svg>
