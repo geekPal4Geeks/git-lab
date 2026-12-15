@@ -13,3 +13,12 @@
 .practice .grid h2{line-height:1.28}
 .practice .grid details{display:block}
 #restartAll{margin:28px 0;color:var(--sub)}
+.lesson{max-width:836px;margin:auto}
+.lesson>.read{margin-top:22px;padding:clamp(16px,3vw,34px);font-size:17px}
+.lesson .key{background:var(--soft);border-radius:11px;padding:17px 19px;margin:17px 0}
+.lesson .read p{margin:17px 0;line-height:1.72}
+.lesson code{font-size:.91em;word-break:normal;overflow-wrap:anywhere}
+.lesson .key code{background:var(--paper)}
+.lesson .read img{display:block;width:100%;height:auto}
+.lesson .read button.primary{margin-bottom:0}
+.practice .foot #review{color:var(--a);font-size:15px}
