@@ -1,11 +1,12 @@
 const readings=[
   [
     "El dueño de una cafetería te ha encargado Café App. Hoy basta con mostrar el menú y el horario, pero los precios cambiarán y el equipo querrá probar nuevas bebidas. Tu trabajo consiste en conservar un historial que permita entender cada decisión.|A café owner has asked you to build Café App. Today it only needs a menu and opening hours, but prices will change and the team will test new drinks. Your job is to keep a history that explains each decision.",
-    "En la cafetería, aprobar una receta y ofrecerla al público son decisiones distintas. En Git también puedes tener varios archivos abiertos y decidir qué cambios están listos para formar parte de una versión. El primer encargo será guardar el menú mientras el horario sigue pendiente de aprobación.|Approving a recipe and putting it on the menu are separate decisions. In Git you can also have several files open and decide which changes belong in a version. Your first assignment is to record the menu while the hours are awaiting approval.",
-    "Usa la **terminal** del navegador para escribir comandos y pulsa Enter. En las primeras prácticas puedes pulsar el ejemplo para copiarlo a la terminal. Después tendrás pistas si las necesitas. Si te atascas, **Volver a la lectura** conserva tus pasos y **Paso anterior** deshace la última acción del simulador.|Type commands in the browser **terminal** and press Enter. In early exercises, click the example to copy it to the terminal. Later you can ask for hints. If you get stuck, **Review lesson** keeps your progress and **Previous step** undoes the last simulator action."
+    "En la **terminal** podrás pulsar el comando sugerido para copiarlo, comprobar qué hace y ejecutarlo con Enter. Lee el resultado antes de continuar. Cuando una pregunta te pida interpretar la salida, selecciona una respuesta y pulsa **Comprobar respuesta**.|In the **terminal**, click a suggested command to copy it, read what it does and press Enter to run it. Read the result before continuing. When asked to interpret the output, select an answer and click **Check answer**.",
+    "Si necesitas ayuda, consulta la pista o vuelve a la lectura. **Paso anterior** permite revisar un paso sin perder los siguientes. Para empezar de cero, abre **Opciones** y elige **Reiniciar unidad**.|If you need help, use a hint or review the lesson. **Previous step** lets you review a step without losing later work. To start over, open **Options** and choose **Restart unit**.",
+    "Tu primer encargo es preparar la carpeta de Café App. Después recibirás dos archivos del cliente y decidirás cuál guardar en el historial.|Your first task is to prepare the Café App folder. Then the client will send two files and you will decide which one belongs in the history."
   ],
   [
-    "La carpeta de Café App está preparada, pero todavía no tiene historial. Antes de recibir los archivos del cliente, quieres dejarla lista para registrar los cambios desde el primer día.|The Café App folder is ready but has no history. Before the client sends the files, you want to be able to track changes from day one.",
+    "Ya conoces el encargo de la cafetería. Antes de recibir el menú y el horario, vas a preparar la carpeta de Café App para que puedas guardar la primera versión en cuanto el cliente dé su aprobación.|Now that you know the café’s request, prepare the Café App folder before the menu and hours arrive. You will be ready to save the first version as soon as the client approves it.",
     "Un **repositorio** reúne el proyecto y su historial. Al ejecutar [git init] en la carpeta actual, Git crea una carpeta oculta llamada [.git] donde guardará esa información. Como al abrir un álbum nuevo, ya tienes dónde colocar las fotos, aunque todavía no hayas tomado ninguna.|A **repository** holds the project and its history. Running [git init] in the current folder creates a hidden [.git] directory where Git will store that information. Like opening a new photo album, you have a place for pictures before you take the first one.",
     "Si lees [Initialized empty Git repository], la operación ha funcionado. La palabra [empty] se refiere al historial. Para que aparezca la primera versión tendrás que elegir qué guardar y hacer un commit.|When you see [Initialized empty Git repository], the operation succeeded. The word [empty] refers to the history. To create the first version you still need to choose what to include and make a commit."
   ],
@@ -121,16 +122,19 @@ function prose(line){
 function reading(el,i,u,warning){
  const [lead,first,...more]=readings[i]
  const picture=i===0||i===14?'<img src="'+(i===0?0:11)+'.png" alt="'+t('El equipo organiza los cambios del proyecto.|The team organizes project changes.')+'">':''
- const title=i===0?'Resuelve problemas reales en repositorios Git|Solve real problems in Git repositories':u.name
- const label=state[i]?.length?'Volver a la actividad|Return to activity':u.steps[0][0]==='?'?'Comprobar lo aprendido|Check your understanding':'Empezar práctica|Start practice'
- el.innerHTML=warning+'<div class="lesson"><a href="#">← '+t('Ruta de aprendizaje|Learning path')+'</a><article class="panel read"><small>'+u.id+' · '+t('Lectura|Reading')+'</small><h1>'+t(title)+'</h1><p>'+prose(lead)+'</p>'+picture+'<div class="key"><strong>'+t('Recuerda|Remember')+'</strong><br>'+prose(first)+'</div>'+more.map(x=>'<p>'+prose(x)+'</p>').join('')+'<h2>'+t('Tu misión|Your mission')+'</h2><p>'+t(u.goal)+'</p><button class="primary"  id="begin">'+t(label)+icon('next')+'</button></article></div>'
- $('#begin').onclick=()=>{activeLesson=i;draw();scrollTo(0,0)}
+ const title=u.name
+ const label=i===0?'Comenzar ejercicios|Start exercises':'Continuar|Continue'
+ const mission=i===0?'':'<h2>'+t('Tu misión|Your mission')+'</h2><p>'+t(u.goal)+'</p>'
+ const body='<article class="lpread"><h1>'+u.id+' '+t(title)+'</h1><p>'+prose(lead)+'</p>'+picture+'<h2>'+t(i===0?'Cómo practicar|How to practice':'Recuerda|Remember')+'</h2><p>'+prose(first)+'</p>'+more.map(x=>'<p>'+prose(x)+'</p>').join('')+mission+'<button class="primary" id="begin">'+t(label)+'</button></article>'
+ el.innerHTML=warning+lessonShell(i,body)
+ bindLesson(i)
+ $('#begin').onclick=()=>{if(i===0){state[0]=['guide'];save();location.hash='#01.0';return}activeLesson=i;draw();scrollTo(0,0)}
 }
 function explain(i,k,list){
  const c=list[k-1],s=units[i].steps[k-1]
  if(c==='git status'){
  const {r}=replay(i,list.slice(0,k))
- if(i===2)return t('Git detecta dos archivos nuevos. Todavía no has preparado ninguno.|Git sees two new files. Neither is staged yet.')
+ if(i===2)return t('Git muestra el estado de la carpeta. Busca la sección Untracked files para identificar los archivos nuevos.|Git shows the folder status. Find Untracked files to identify new files.')
  if(i===3)return t('menu.txt está preparado. hours.txt queda fuera de la primera versión.|menu.txt is staged. hours.txt stays out of the first version.')
  if(i===5)return t('El menú aparece como modificado y el horario como archivo nuevo. Puedes prepararlos por separado.|The menu is modified and the hours file is new. You can stage them separately.')
  if(i===4)return t('El menú ya forma parte del historial. El horario sigue pendiente de aprobación.|The menu is in the history. The hours still await approval.')
@@ -149,7 +153,7 @@ function explain(i,k,list){
  if(c==='git log --oneline')return t('La primera línea muestra el commit más reciente de esta rama. El texto junto al identificador describe el cambio.|The top line shows this branch’s latest commit. Its message describes the change.')
  if(c==='edit')return t('El anuncio conserva las dos novedades y ya no contiene marcas de conflicto.|The announcement keeps both updates and contains no conflict markers.')
  const outcomes={
- 'git init':'Git creó el repositorio en la carpeta actual. Ya puedes comprobar si tiene historial.|Git initialized the current folder. You can now check whether it has any history.',
+ 'git init':'Git ya está activo. El repositorio está vacío porque aún no has recibido los archivos ni guardado una versión. El menú y el horario llegan en el siguiente paso.|Git is ready. The repository is empty because you have not received any files or recorded a version yet. The menu and hours arrive next.',
  'git clone https://example.org/cafe.git .':'La copia ya contiene los archivos de Café App. Busca menu.txt en el panel Repositorio.|Your copy now contains the Café App files. Look for menu.txt in the Repository panel.',
  'git branch feature':'La nueva rama ya existe. Git no imprime una confirmación al crearla. Comprueba en la lista cuál sigue activa.|The new branch exists. Git prints no confirmation when creating it. Check the list to see which branch is active.',
  'git switch -c menu':'Git creó menu y te situó en ella. Los próximos commits se guardarán en esa rama.|Git created menu and switched to it. Your next commits will go there.',

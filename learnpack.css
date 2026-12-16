@@ -1,0 +1,54 @@
+.languages{padding:0;border:0;background:transparent}
+.languages #swapLang{display:flex;align-items:center;gap:7px;color:var(--ink);font:18px Lato,sans-serif;padding:6px;border-radius:4px}
+#swapLang svg{width:21px;height:14px;box-shadow:0 0 0 1px #9992}
+main.wrap:has(.lp){padding-top:0;width:min(1240px,96%)}
+body:has(.lp){background:var(--paper)}
+.lp{color:var(--ink);background:var(--paper);--blue:#0084ff}
+.lpbar{display:grid;grid-template-columns:100px 1fr 100px;align-items:center;min-height:55px;padding:4px 14px;gap:10px}
+.lptitle{text-align:center;font-size:17px}
+.lparrows{display:flex;gap:3px}
+.lp .stepArrow,.lp #toggleMenu{display:grid;place-items:center;min-width:36px;width:36px;height:36px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--ink)}
+.lp .stepArrow[aria-disabled]{opacity:.3;cursor:default}
+.lp #toggleMenu{justify-self:end}
+.lp #toggleMenu svg{width:25px;height:25px}
+.lp #toggleMenu[aria-expanded=true]{background:var(--blue);color:#00142c}
+.lp .stepArrow[href]:hover,.lp #toggleMenu:hover{background:var(--soft);color:var(--a)}
+.lpbody{display:flex;gap:8px;align-items:flex-start}
+.lpcontent{flex:1;min-width:0}
+.lp .lpread{padding:12px clamp(15px,2.4vw,36px) 55px;font:clamp(17px,1.65vw,20px)/1.65 Lato,sans-serif;overflow-wrap:anywhere}
+.lpread h1{font-size:1.75em;line-height:1.35;margin:0 0 20px;letter-spacing:-.02em}
+.lpread h2{font-size:1.34em;line-height:1.35;margin:24px 0 10px}
+.lpread p{margin:0 0 17px}
+.lpread img{display:block;width:100%;max-width:760px;margin:20px auto}
+.lp .lpread #begin{width:100%;padding:12px 10px;justify-content:center;border:0;border-radius:4px;background:var(--blue);color:white;font:inherit;line-height:1.45;margin:22px 0 0}
+.lp .lpread #begin:hover{background:#006adc}
+.lp #unitIndex[hidden]{display:none}
+.lp #unitIndex{position:sticky;top:6px;width:36%;max-width:435px;display:flex;flex-direction:column;background:#e6e9ed;border-left:4px solid #93979d;padding-left:7px;max-height:calc(100dvh - 145px);min-height:200px;align-self:flex-start;order:1}
+.dark .lp #unitIndex{background:var(--bg)}
+.lp #unitIndex h2{background:var(--blue);color:white;font-size:18px;font-weight:400;padding:9px 18px;border-radius:4px;margin:0}
+.lpsearch{display:flex;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:11px;margin:5px;padding:5px 9px;gap:7px}
+.lpsearch svg{width:17px}
+.lp #findLesson{flex:1;min-width:0;width:100%;font:16px Lato,sans-serif;border:0;color:var(--ink);background:transparent;padding:4px;margin:0}
+#unitLinks{overflow:auto;position:relative;padding:0 5px 5px;min-height:0}
+.lp #unitLinks a{display:grid;grid-template-columns:54px 1fr 20px;background:var(--paper);border-radius:9px;padding:9px 10px;gap:5px;width:100%;font:17px/1.35 Lato,sans-serif;color:var(--ink);margin-bottom:5px}
+.lp #unitLinks a:hover,.lp #unitLinks a[aria-current]{background:var(--soft)}
+.lp #unitLinks a>span:first-child{color:var(--a);font-size:15px}
+.lpicon{color:#737d8b;display:flex}.dark .lpicon{color:#a6afbd}.lpicon.completed{color:#15985c}.dark .lpicon.completed{color:#49d68a}
+.lpicon svg{width:17px}
+@media(max-width:850px){
+.lpbar{grid-template-columns:75px 1fr 40px;padding:4px;gap:4px}
+.lptitle{font-size:14px}
+.lpbody{display:block}
+.lp #unitIndex{position:fixed;inset:auto 0 0 auto;z-index:20;width:min(94vw,420px);height:calc(100dvh - 190px);box-shadow:-6px 12px 28px #0002}
+.lp .lpread{padding-top:14px}
+.lpread h1{font-size:1.52em}
+}
+.practice .lpcontent{padding:0 12px}
+.practice .lpbar #toggleMenu{display:grid}
+.practice .lpbody:has(#unitIndex:not([hidden])) .grid{grid-template-columns:1fr}
+@media(min-width:851px){.practice .lpbody:has(#unitIndex:not([hidden])) .terminal pre{min-height:110px}}
+@media(max-width:850px){
+.lp:has(#unitIndex:not([hidden])) .lpbar{position:sticky;top:0;background:var(--paper);z-index:25}
+.lp .lpbody #unitIndex{position:static;width:100%;max-width:none;height:calc(100dvh - 200px);box-shadow:none;border:0;padding:0}
+.lp .lpbody:has(#unitIndex:not([hidden])) .lpcontent{display:none}
+}

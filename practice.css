@@ -22,3 +22,17 @@
 .lesson .read img{display:block;width:100%;height:auto}
 .lesson .read button.primary{margin-bottom:0}
 .practice .foot #review{color:var(--a);font-size:15px}
+.practice .unitOptions{margin:0;position:relative}
+.practice .unitOptions summary{font-size:.9rem;color:var(--sub)}
+.practice #reset{position:absolute;right:0;top:100%;margin-top:6px;z-index:2;white-space:nowrap;box-shadow:0 6px 20px #0002;max-width:none}
+.practice .grid .foot:has(#back,.action,#forward){flex-wrap:wrap}
+.practice .grid .foot>.action.primary,.practice #forward{margin-left:auto}
+.practice button.option{gap:12px;align-items:center}
+.practice .mark{display:grid;place-items:center;flex:none;width:20px;height:20px;line-height:1;border:1px solid var(--sub);border-radius:5px;color:transparent}
+.practice .option[aria-pressed=true]{background:var(--soft);border-color:var(--a)}
+.practice .option[aria-pressed=true] .mark{background:#0067cf;color:white;border-color:#0067cf}
+.practice .help{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.practice #ask{border:0;background:transparent;color:var(--a);font-size:.94rem;padding:5px 0;gap:8px}
+.practice #ask[hidden]{display:none}
+.practice .reveal{margin-top:0;border:0}
+.practice .reveal button{margin-top:10px}
